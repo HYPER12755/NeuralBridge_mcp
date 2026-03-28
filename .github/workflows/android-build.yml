@@ -26,24 +26,10 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Check android folder
-        run: |
-          ls -la
-          ls -la android || true
-          ls -la android/app || true
-
-      - name: Check gradle files
-        run: |
-          test -f android/settings.gradle && echo "settings.gradle found" || echo "settings.gradle missing"
-          test -f android/build.gradle && echo "build.gradle found" || echo "build.gradle missing"
-          test -f android/app/build.gradle && echo "app/build.gradle found" || echo "app/build.gradle missing"
-          test -f android/gradlew && echo "gradlew found" || echo "gradlew missing"
-
-      - name: Build APK
+      - name: Build APK with system Gradle
         run: |
           cd android
-          chmod +x gradlew || true
-          ./gradlew :app:assembleDebug --stacktrace --info
+          gradle :app:assembleDebug --stacktrace --info
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
