@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build APK
 
 on:
   workflow_dispatch:
@@ -8,21 +8,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Install Java + Gradle
         run: |
-          sudo apt-get update
-          sudo apt-get install -y openjdk-17-jdk gradle
+          sudo apt update
+          sudo apt install -y openjdk-17-jdk gradle
 
       - name: Build APK
         run: |
           cd android
-          gradle build
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: apk
-          path: android/**/*.apk
+          name: app
+          path: android/app/build/outputs/apk/debug/*.apk
