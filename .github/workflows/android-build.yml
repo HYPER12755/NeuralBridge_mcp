@@ -26,7 +26,7 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Build APK with system Gradle
+      - name: Build APK
         run: |
           cd android
           gradle :app:assembleDebug --stacktrace --info
